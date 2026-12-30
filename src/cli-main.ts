@@ -3417,6 +3417,7 @@ function bundleChecks(
         file?: RepoPath,
         line?: number,
       ): void => {
+        if (run.silent) return;
         ghAnnotate(
           level,
           file === undefined ? label(message) : message,
@@ -4170,7 +4171,7 @@ async function lintChecks(
         lintRoots.map((abs) => ({ at: frame.bundle(abs).at, abs })),
       ),
     annotate: (level, message) => {
-      ghAnnotate(level, message);
+      if (!silent) ghAnnotate(level, message);
     },
   });
 
@@ -4193,7 +4194,7 @@ async function lintChecks(
         }),
       })),
     annotate: (level, message) => {
-      ghAnnotate(level, message);
+      if (!silent) ghAnnotate(level, message);
     },
   });
 
@@ -4208,7 +4209,7 @@ async function lintChecks(
     silent,
     rule: keyFilesRule,
     annotate: (level, message, path) => {
-      ghAnnotate(level, message, frame.repo(resolve(root, path)));
+      if (!silent) ghAnnotate(level, message, frame.repo(resolve(root, path)));
     },
   });
 
